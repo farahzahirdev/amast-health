@@ -45,7 +45,7 @@ h3 { font-size: var(--t-sub); font-weight: 800; line-height: 1.25; }
 p { text-wrap: pretty; }
 
 a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
-.hero a:focus-visible, .final a:focus-visible { outline-color: #fff; }
+.final a:focus-visible { outline-color: #fff; }
 
 .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
 .section { padding-block: clamp(52px, 7.5vw, 104px); }
@@ -79,19 +79,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
 .header-logo img { width: auto; height: 54px; }
 .header-nav { display: flex; gap: 28px; font-weight: 700; color: var(--plum); }
 .header-nav a:hover { color: var(--violet); }
-.header-actions { display: flex; gap: 10px; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.only-phone, .menu-toggle, .site-menu, .menu-backdrop { display: none; }
 
 /* Hero */
-.hero { position: relative; isolation: isolate; background: var(--plum); color: #f3eafb; }
+.hero { position: relative; isolation: isolate; background: #e9e0f3; color: var(--plum); }
 .hero-media { position: absolute; inset: 0; z-index: -1; }
 .hero-media img { object-fit: cover; object-position: 80% 62%; }
 .hero-inner { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: clamp(560px, calc(100svh - var(--header-h)), 820px); padding-block: 56px; }
-.hero h1 { max-width: 9.5em; color: #fff; }
-.hero-kicker { margin-bottom: 14px; font-size: var(--t-small); font-weight: 800; color: #ffc08c; }
-.hero-lead { margin-top: 20px; max-width: 25em; font-size: var(--t-lead); line-height: 1.45; }
-.hero-proof { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; color: #fff; font-size: var(--t-sub); font-weight: 800; }
+.hero h1 { max-width: 9.5em; }
+.hero-kicker { margin-bottom: 14px; font-size: var(--t-small); font-weight: 800; color: #50078a; }
+.hero-lead { margin-top: 20px; max-width: 25em; font-size: var(--t-lead); font-weight: 600; line-height: 1.45; }
+.hero-proof { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; font-size: var(--t-sub); font-weight: 800; }
 .hero-proof li { display: flex; align-items: center; gap: 10px; }
-.hero-proof .icon { color: var(--orange); }
+.hero-proof .icon { color: #6d0aa8; }
 
 /* What is Spravato */
 .spravato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: center; }
@@ -181,17 +182,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
 
 @media (max-width: 1160px) {
   .header-nav { display: none; }
+
+  .menu-toggle { display: grid; place-items: center; width: 46px; height: 46px; margin-right: -10px; border-radius: 999px; color: var(--plum); cursor: pointer; touch-action: manipulation; }
+  .menu-toggle:hover { background: #f3ebfa; }
+  .icon-menu { width: 28px; height: 28px; }
+  .site-menu { display: block; position: absolute; inset: 100% 0 auto; background: #fff; box-shadow: 0 18px 32px rgb(42 7 85 / 0.16); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 180ms ease, transform 180ms ease, visibility 180ms; }
+  .site-menu[data-open] { visibility: visible; opacity: 1; transform: none; }
+  .site-menu nav { display: grid; padding-block: 6px 12px; }
+  .site-menu a { padding-block: 15px; color: var(--plum); font-size: var(--t-sub); font-weight: 800; line-height: 1.25; }
+  .site-menu a + a { border-top: 1px solid var(--line); }
+  .menu-backdrop { display: block; position: fixed; inset: 0; z-index: 45; background: rgb(42 7 85 / 0.35); visibility: hidden; opacity: 0; transition: opacity 180ms ease, visibility 180ms; }
+  .menu-backdrop[data-open] { visibility: visible; opacity: 1; }
 }
 
 @media (min-width: 1101px) {
   /* Bright photo, plum text. A soft light glow, eased to nothing, keeps the copy readable. */
   .hero-media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 66% 82% at 22% 48%, rgb(255 246 238 / 0.72) 0%, rgb(255 246 238 / 0.693) 13%, rgb(255 246 238 / 0.615) 25%, rgb(255 246 238 / 0.498) 38%, rgb(255 246 238 / 0.36) 50%, rgb(255 246 238 / 0.222) 63%, rgb(255 246 238 / 0.105) 75%, rgb(255 246 238 / 0.027) 88%, rgb(255 246 238 / 0) 100%); }
   .hero-inner { padding-bottom: 150px; }
-  .hero, .hero h1, .hero-proof { color: var(--plum); }
-  .hero-kicker { color: #50078a; }
-  .hero-proof .icon { color: #6d0aa8; }
-  .hero-lead { font-weight: 600; }
-  .hero a:focus-visible { outline-color: var(--plum); }
 
   .faq h2, .final-side { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
 }
@@ -202,11 +209,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
 
   .section, .final { padding-block: 64px; }
 
-  /* Copy on solid plum, then the photo on its own beneath, with no text over it */
-  .hero { display: flex; flex-direction: column; }
-  .hero-inner { align-items: center; min-height: 0; padding-block: 92px 44px; text-align: center; }
-  .hero-media { order: 1; position: relative; inset: auto; height: clamp(250px, 56vw, 540px); }
-  .hero-media img { object-position: 100% 60%; }
+  /* One scene: the copy sits in a pale dawn sky that melts into the photo; the man and field stay clear below it */
+  .hero { --photo: clamp(380px, 72vw, 720px); --under: calc(var(--photo) * 0.36); display: flex; flex-direction: column; background: linear-gradient(180deg, #fff4ec 0%, #f6e6ef 38%, #d9d3ee 68%, #a9bbe6 100%); }
+  .hero-inner { align-items: center; min-height: 0; padding-block: 92px 32px; text-align: center; }
+  .hero h1 { max-width: none; }
+  .hero-media { order: 1; position: relative; inset: auto; height: var(--photo); margin-top: calc(var(--under) * -1); mask-image: linear-gradient(180deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.038) 6%, rgb(0 0 0 / 0.146) 12%, rgb(0 0 0 / 0.309) 17%, rgb(0 0 0 / 0.5) 23%, rgb(0 0 0 / 0.691) 29%, rgb(0 0 0 / 0.854) 35%, rgb(0 0 0 / 0.962) 40%, rgb(0 0 0 / 1) 46%); }
+  .hero-media img { object-position: 82% 100%; }
   .hero-proof, .cta-row { justify-content: center; }
 
   .spravato-grid, .why-grid, .insurance-grid, .who-grid, .faq-grid, .final-grid {
@@ -238,17 +246,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
 }
 
 @media (max-width: 760px) {
-  :root { --header-h: 64px; --t-sub: 1.125rem; --t-lead: 1.125rem; }
+  :root { --header-h: 64px; --t-h1: min(9vw, 2.5rem); --t-h2: min(7.8vw, 1.875rem); --t-sub: 1.125rem; --t-lead: 1.125rem; }
   body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .section, .final { padding-block: 52px; }
   .header-logo img { height: 46px; }
-  .header-qualify { display: none; }
   .header-actions .btn { min-height: 44px; padding: 0 16px; }
 
-  .hero-inner { padding-block: 60px 28px; }
-  .hero-kicker { margin-bottom: 8px; }
-  .hero-lead { margin-top: 12px; }
-  .hero-proof { flex-direction: column; gap: 6px; margin-top: 16px; }
+  .hero-inner { padding-block: 60px 20px; }
+  .hero h1 { line-height: 1.18; letter-spacing: -0.01em; }
+  .hero-kicker { margin-bottom: 14px; }
+  .hero-lead { margin-top: 18px; line-height: 1.5; }
+  .hero-proof { flex-direction: column; gap: 10px; margin-top: 22px; }
+  .hero .cta-row { margin-top: 28px; }
   .cta-row { width: 100%; margin-top: 22px; }
   /* Header and sticky bar already carry Call here */
   .cta-row .btn:not(.btn-primary) { display: none; }
@@ -270,6 +279,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
   .carriers img { max-width: min(116px, 100%); max-height: 28px; }
   .carriers img.is-tall { max-height: 44px; }
 
+  .only-wide, .header-call .btn-label { display: none; }
+  .only-phone { display: inline; }
+  .header-actions { gap: 8px; }
+  .header-actions .btn { min-height: 44px; }
+  .header-call { width: 44px; padding: 0; }
+  .header-qualify { padding-inline: 18px; }
+  .menu-toggle { width: 44px; height: 44px; }
+
   .mobile-cta {
     position: fixed; inset: auto 0 0; z-index: 40;
     display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px;
@@ -285,7 +302,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
 @media (max-width: 359px) {
   .header-bar { gap: 12px; }
   .header-logo img { height: 38px; }
-  .header-actions .btn { padding: 0 12px; }
+  .header-qualify { padding-inline: 14px; }
   .mobile-cta .btn { padding-inline: 12px; font-size: var(--t-small); }
 }
 

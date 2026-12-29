@@ -21,3 +21,15 @@ export const CheckIcon = ({ className = "icon" }: IconProps) => (
     <path d="M20 6 9 17l-5-5" />
   </svg>
 );
+
+export const MenuIcon = ({ className = "icon" }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+);
+
+export const CloseIcon = ({ className = "icon" }: IconProps) => (
+  <svg {...base} className={className}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
