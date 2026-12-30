@@ -1,9 +1,9 @@
 export const PAGE = {
-  title: "Spravato Therapy in San Francisco | Amast Health",
+  title: "Spravato® Therapy in San Francisco | Amast Health",
   description:
     "Spravato® (esketamine) with talk therapy for treatment-resistant depression. Delivered by physicians and covered by insurance in the San Francisco Bay Area.",
   nav: [
-    { label: "About Spravato", href: "#spravato" },
+    { label: "About Spravato®", href: "#spravato" },
     { label: "Your 10 weeks", href: "#journey" },
     { label: "Insurance", href: "#insurance" },
     { label: "FAQ", href: "#faq" },
@@ -15,8 +15,8 @@ export const PAGE = {
     proof: ["Delivered by physicians", "Covered by insurance"],
   },
   spravato: {
-    heading: "Spravato opens a window. Therapy helps you use it.",
-    body: "Spravato is an FDA-approved nasal spray for treatment-resistant depression. We pair it with evidence-based talk therapy, so symptom relief becomes a chance to rebuild the habits and routines that matter to you.",
+    heading: "Spravato® opens a window. Therapy helps you use it.",
+    body: "Spravato® is an FDA-approved nasal spray for treatment-resistant depression. We pair it with evidence-based talk therapy, so symptom relief becomes a chance to rebuild the habits and routines that matter to you.",
     facts: [
       { term: "Nasal spray", detail: "No needles, no IV" },
       { term: "Two hours", detail: "Monitored in our clinic" },
@@ -50,7 +50,7 @@ export const PAGE = {
     phases: [
       { when: "Before you start", title: "Referral", text: "We verify your insurance and handle prior authorization." },
       { when: "Week 1", title: "Intake", text: "A psychiatric evaluation, then a visit to set goals and prepare." },
-      { when: "Weeks 2–9", title: "Treatment", text: "12 Spravato sessions: twice a week for four weeks, then weekly." },
+      { when: "Weeks 2–9", title: "Treatment", text: "12 Spravato® sessions: twice a week for four weeks, then weekly." },
       { when: "Week 10", title: "Continuation", text: "We review your progress and hand over to your regular providers." },
     ],
   },
@@ -60,13 +60,12 @@ export const PAGE = {
     cta: "Verify Your Insurance Coverage",
   },
   who: {
-    heading: "Is Spravato right for you?",
+    heading: "Is Spravato® right for you?",
     lead: "It may be an option if you’re an adult living with:",
     items: [
       "Depression that hasn’t improved after two or more antidepressants",
       "Major depression with suicidal thoughts, alongside an oral antidepressant",
     ],
-    note: "Anxiety, PTSD and insomnia often come with depression. Our psychiatrists take the whole picture into account.",
   },
   faqs: [
     {
@@ -79,7 +78,7 @@ export const PAGE = {
     },
     {
       q: "What are the side effects?",
-      a: "Common ones include feeling disconnected, dizziness, nausea, sleepiness and a temporary rise in blood pressure. That’s why every session is monitored. We’ll go over risks, benefits and alternatives before you decide.",
+      a: "Common ones include feeling disconnected, dizziness, nausea and sleepiness. That’s why every session is monitored. We’ll go over risks, benefits and alternatives before you decide.",
     },
     {
       q: "Do I need a psychiatrist already?",
@@ -96,5 +95,5 @@ export const PAGE = {
     referral: "Referring a patient? Call us and we’ll coordinate from there.",
   },
   safety:
-    "Spravato® (esketamine) can cause sedation, dissociation, breathing problems and increased blood pressure, and has a risk of abuse and misuse. It is available only through a restricted program (REMS). Antidepressants may increase suicidal thoughts in some children and young adults; Spravato is not approved for children. It is not right for everyone, and results vary. This page is general information, not medical advice. Spravato is a registered trademark of Johnson & Johnson.",
+    "Spravato® (esketamine) can cause sedation, dissociation, breathing problems and increased blood pressure, and has a risk of abuse and misuse. It is available only through a restricted program (REMS). Antidepressants may increase suicidal thoughts in some children and young adults; Spravato® is not approved for children. It is not right for everyone, and results vary. This page is general information, not medical advice. Spravato® is a registered trademark of Johnson & Johnson.",
 } as const;

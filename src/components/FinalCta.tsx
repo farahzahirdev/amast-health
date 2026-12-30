@@ -1,7 +1,7 @@
 import { CallButton } from "@/components/CTAButtons";
 import LeadForm from "@/components/LeadForm";
 import { PAGE } from "@/content/copy";
-import { ADDRESS, BOOKING_URL, FORM_SECTION_ID, MAP_URL } from "@/lib/constants";
+import { ADDRESS, FORM_SECTION_ID, MAP_URL } from "@/lib/constants";
 
 export default function FinalCta() {
   const { heading, lead, referral } = PAGE.final;
@@ -13,12 +13,6 @@ export default function FinalCta() {
             <h2 id="final-heading">{heading}</h2>
             <p className="lead">{lead}</p>
             <CallButton variant="light" />
-            <p>
-              Prefer to pick a time?{" "}
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Book a free consultation call
-              </a>
-            </p>
           </div>
           <div className="final-contact">
             <address>

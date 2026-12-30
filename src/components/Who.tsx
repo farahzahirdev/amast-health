@@ -4,7 +4,7 @@ import { PAGE } from "@/content/copy";
 import photo from "../../public/images/bay-area.jpg";
 
 export default function Who() {
-  const { heading, lead, items, note } = PAGE.who;
+  const { heading, lead, items } = PAGE.who;
   return (
     <section className="section who" aria-labelledby="who-heading">
       <div className="wrap who-grid">
@@ -16,7 +16,6 @@ export default function Who() {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p>{note}</p>
           <div className="cta-row">
             <QualifyButton />
             <CallButton />

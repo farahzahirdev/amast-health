@@ -165,7 +165,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--violet); outlin
 .final h2 { color: #fff; }
 .final-grid { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: var(--gap); }
 .final-contact { margin-top: 32px; }
-.final-copy .btn { margin-block: 26px 20px; }
+.final-copy .btn { margin-top: 26px; }
 .final a:not(.btn) { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .final address { font-style: normal; margin-bottom: 12px; }
 .form-card { background: #fff; border-radius: 24px; overflow: hidden; }
